@@ -1,0 +1,47 @@
+[0:00 — HOOK]
+Hello everyone. Today, I am excited to introduce Dark Pattern Sentinel, an intelligent assistant designed to automatically scan, detect, and classify manipulative design patterns in digital products that trick users into unwanted purchases, subscriptions, or data sharing.
+
+(pause)
+
+[0:20 — WHAT IT IS]
+Built under the 'Agents for Good' track, Dark Pattern Sentinel targets the growing problem of consumer deception online. It empowers UX researchers, compliance teams, and regulators to conduct fast, objective, and scale-ready audits of web interfaces to safeguard consumers.
+
+(pause)
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on our cover banner, the Sentinel is built to be automated, secure, and compliant, leveraging a multi-agent framework to turn subjective UI reviews into structured compliance logs.
+
+(pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through the architecture flow.
+First, a user submits a URL or DOM snippet, which immediately goes through our Security Checkpoint node to scrub PII and check for prompt injections.
+Next, if cleared, the Extractor node parses the page content and hands it over to the Orchestrator Agent.
+The Orchestrator Agent then delegates specialized tasks to our two sub-agents: visual_urgency_agent to scan for confirmshaming and countdowns, and sneaky_cost_agent to scan for hidden fees and forced continuity subscriptions.
+Finally, the results are passed to a Review Gate node where a human-in-the-loop audit is requested for borderline cases before generating the compliance report.
+
+(pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see the live system in action.
+First, I will enter: http://example.com/promo.
+The orchestrator immediately calls the MCP web fetching tool, fetches the mockup, and queries the specialists. In the response, you see the visual_urgency_agent has flagged the countdown timer and confirmshaming link with evidence.
+Next, let's test a cancellation flow: http://example.com/cancel.
+The sneaky_cost_agent flags a Roach Motel pattern because the flow forces the user to call a hotline to cancel, along with a hidden termination fee of nineteen dollars and ninety-nine cents.
+Lastly, if I attempt an SSRF attack by inputting a local URL: http://localhost:8080.
+The Security Checkpoint blocks it instantly at the gateway, displaying a security alert prohibiting access to internal network resources.
+
+(pause)
+
+[3:00 — SECURITY & MCP]
+To protect user privacy and project integrity, the Security Checkpoint scrubs all emails, phone numbers, and credit cards before they reach the LLM, producing structured JSON security audit logs.
+Furthermore, our custom Stdio MCP Server exposes three tools: fetch_web_content for page retrieval, get_known_dark_pattern_taxonomy for grounding definitions, and log_compliance_audit to save final audit results locally.
+
+(pause)
+
+[3:30 — IMPACT / CLOSE]
+Dark Pattern Sentinel changes how we enforce compliance, helping teams fix deceptive UX before release and enabling consumer advocates to monitor the web at scale.
+Thank you, and let's work together to build a fairer, more honest internet.
