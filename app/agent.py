@@ -57,11 +57,24 @@ class FindingsList(BaseModel):
 # =====================================================================
 
 if McpToolset is not None and StdioConnectionParams is not None and StdioServerParameters is not None:
+    import sys
+    import os
+    
+    # Resolve the local virtual environment's python interpreter to ensure mcp packages are available
+    agent_dir = os.path.dirname(os.path.abspath(__file__))
+    project_dir = os.path.dirname(agent_dir)
+    venv_python = os.path.join(project_dir, ".venv", "Scripts", "python.exe")
+    if not os.path.exists(venv_python):
+        venv_python = os.path.join(project_dir, ".venv", "bin", "python")
+    if not os.path.exists(venv_python):
+        venv_python = sys.executable
+        
+    mcp_server_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "mcp_server.py"))
     mcp_toolset = McpToolset(
         connection_params=StdioConnectionParams(
             server_params=StdioServerParameters(
-                command="uv",
-                args=["run", "python", "app/mcp_server.py"],
+                command=venv_python,
+                args=["-u", mcp_server_path],
             ),
         ),
     )
